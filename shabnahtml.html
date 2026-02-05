@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Appointment Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6f9;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0077cc;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #0077cc;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #005fa3;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Hospital Appointment</h2>
+
+    <form onsubmit="submitAppointment(event)">
+        <input type="text" placeholder="Patient Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Phone Number" required>
+
+        <select required>
+            <option value="">Select Doctor</option>
+            <option>Dr. Smith (Cardiology)</option>
+            <option>Dr. John (General)</option>
+            <option>Dr. Priya (Dermatology)</option>
+        </select>
+
+        <input type="date" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="successMessage" class="success"></div>
+</div>
+
+<script>
+    function submitAppointment(event) {
+        event.preventDefault(); // Stop page reload
+
+        document.getElementById("successMessage").innerHTML =
+            "✅ Appointment submitted successfully";
+    }
+</script>
+
+</body>
+</html>
